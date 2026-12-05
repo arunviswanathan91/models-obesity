@@ -1,6 +1,10 @@
 # Manuscript figure numbering
 
-Current numbering follows the r10 figure set and manuscript r15 (22 November 2026): Figures 1–7 and supplementary Figures S1–S26. The cellular RNA results use the Student-t patient × cell-type intercept model (Figures 2–4 and S3–S11); the orthogonal patient-effect model appears only as the comparison in the simulation and in the Atlas comparison view.
+The current r18 decks contain Figures 1–7 and S1–S25. The [panel map](../web/manuscript-figures.json) lists current placements. The [catalogue update](../database/align_manuscript_figure_numbers_r18.sql) aligns Supabase labels.
+
+## Historical r10 numbering
+
+The previous numbering followed the r10 figure set and manuscript r15 (22 November 2026): Figures 1–7 and supplementary Figures S1–S26. The cellular RNA results use the Student-t patient × cell-type intercept model (Figures 2–4 and S3–S11); the orthogonal patient-effect model appears only as the comparison in the simulation and in the Atlas comparison view.
 
 The [machine-readable figure reference](../web/manuscript-figures.json) records the reference-file SHA-256 hashes, current collection titles and panel mapping. The [data manifest](../web/manuscript-manifest.json) retains the original numerical release and source fingerprints. [align_manuscript_figure_numbers_r10.sql](../database/align_manuscript_figure_numbers_r10.sql) applies the new labels in Supabase; it is metadata only.
 

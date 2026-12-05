@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-22",
+  "revision": "2026-12-06",
   "main_figures": [
     1,
     2,
@@ -34,26 +34,25 @@
     22,
     23,
     24,
-    25,
-    26
+    25
   ],
   "reference_files": [
     {
-      "name": "Manuscript_r15_tracked.docx",
-      "sha256": "97f25e3eee4ee23ebf246130f10d04affd6065cafd6e1be8a8bdffaaa409b837"
+      "name": "Main_Figures_r18.pptx",
+      "sha256": "274b4f1f3ad9935a208b75bc6665fbb48f3d61271da0d501c21ec397c1a56936"
     },
     {
-      "name": "supabase_r10_bundle_20261122T141636Z.zip (paper_A4_figures/r10)",
-      "sha256": "23c63099645921cecf863f397a236ebf2a9cea5ea2ea0fc5f5c404836fc6e104"
+      "name": "Supplementary_Figures_r18.pptx",
+      "sha256": "83c21ce3ec74fb318446628459523ba6b12599001654a5c790b009f31a3b98cd"
     }
   ],
   "datasets": {
     "manuscript/asah1_labels": {
-      "title": "Figure S25b · ASAH1 glycofeature identities",
+      "title": "Figure S24b · ASAH1 glycofeature identities",
       "description": "A01–A20 identify distinct peptide-plus-glycan features. All 20 conditional estimates are retained."
     },
     "manuscript/candidate_sensitivity_coverage": {
-      "title": "Figure S20 · candidate sensitivity coverage",
+      "title": "Figure S18b · candidate sensitivity coverage",
       "description": "Covariate-sensitivity availability for 27 of 81 primary conditional candidates: 24 selected features plus three ASAH1 glycoforms."
     },
     "manuscript/glyco_labels": {
@@ -65,19 +64,19 @@
       "description": "The 14 displayed phosphosites with complete feature identities and both effect columns."
     },
     "manuscript/ptm_calibration_completion": {
-      "title": "Figure S19b · calibration sample counts",
+      "title": "Figure S17b · calibration sample counts",
       "description": "250 completed simulated datasets; 249 numerically adequate."
     },
     "manuscript/ptm_calibration_replicates": {
-      "title": "Figures S16–S18 · per-replicate calibration metrics",
+      "title": "Figures S14–S16 · per-replicate calibration metrics",
       "description": "250 simulated datasets × six quantities. Literal null denotes the null scenario; these are simulated quantities, not patient records."
     },
     "manuscript/ptm_calibration_summary": {
-      "title": "Figures S16–S18 · PTM calibration summary",
-      "description": "Six quantities, five scenarios and two scopes: all completed versus numerically adequate fits. Figure S16 shows coverage, S17 bias and S18 RMSE. Coverage bars are Wilson confidence intervals, not HDIs. No screen-wide false-discovery control."
+      "title": "Figures S14–S16 · PTM calibration summary",
+      "description": "Six quantities, five scenarios and two scopes: all completed versus numerically adequate fits. Figure S14 shows coverage, S15 bias and S16 RMSE. Coverage bars are Wilson confidence intervals, not HDIs. No screen-wide false-discovery control."
     },
     "manuscript/ptm_calibration_templates": {
-      "title": "Figures S16–S18 · calibration by template",
+      "title": "Figures S14–S16 · calibration by template",
       "description": "Separate phospho and glyco template results; aggregate summaries across simulated replicates."
     },
     "manuscript/ptm_heatmap_lookup": {
@@ -85,11 +84,11 @@
       "description": "All 14 phospho and top 20 of 67 glyco conditional candidates. Gene, site/peptide/glycan, both effects and pointwise HDIs; magnitude-ranked without multiplicity control."
     },
     "manuscript/ptm_sbc_bins": {
-      "title": "Figure S19a · SBC rank histogram counts",
+      "title": "Figure S17a · SBC rank histogram counts",
       "description": "Pointwise 95% binomial reference limits are not simultaneous bands or a formal calibration test."
     },
     "manuscript/ptm_sbc_values": {
-      "title": "Figure S19a · SBC ranks",
+      "title": "Figure S17a · SBC ranks",
       "description": "Prior-predictive SBC ranks for 50 simulated datasets × six quantities. Randomized ties use seed 20261004."
     },
     "manuscript/rna_heatmap_values": {
@@ -105,15 +104,15 @@
       "description": "RP01–RP16 link displayed labels to unique measured programmes and source signatures."
     },
     "manuscript/sensitivity_classifications": {
-      "title": "Figure S22b · interval classifications",
+      "title": "Figure S21b · interval classifications",
       "description": "Counts retained or changed in each comparison among 24 post hoc features. Both compared fits must be numerically adequate."
     },
     "manuscript/sensitivity_comparisons": {
-      "title": "Figures S23–S24 · matched sensitivity comparisons",
-      "description": "192 comparisons. Figure S23: fixed plex, stage subset, stage adjustment and purity subset. Figure S24: purity adjustment, mutation adjustment, weight-loss exclusion and adenosquamous exclusion. Stage and purity adjustment use the matched unadjusted subset; restriction and other variants use the primary fit. Classification changes are descriptive, not posterior contrast tests."
+      "title": "Figures S22–S23 · matched sensitivity comparisons",
+      "description": "192 comparisons. Figure S22: fixed plex, stage subset, stage adjustment and purity subset. Figure S23: purity adjustment, mutation adjustment, weight-loss exclusion and adenosquamous exclusion. Stage and purity adjustment use the matched unadjusted subset; restriction and other variants use the primary fit. Classification changes are descriptive, not posterior contrast tests."
     },
     "manuscript/sensitivity_feature_labels": {
-      "title": "Figures S22–S24 · sensitivity feature identities",
+      "title": "Figures S21–S23 · sensitivity feature identities",
       "description": "E01–E24 map to the 24 post hoc selected features from CTSD, HLA-DRA, LAMC1, POSTN and GSDMD."
     },
     "ptm/asah1_paired": {
@@ -121,8 +120,8 @@
       "description": "Primary protein, marginal PTM and conditional PTM effects, standardized slope differences, coupling and residual correlation. All 20 parent-protein BMI intervals include zero."
     },
     "ptm/extended_sensitivity_effects": {
-      "title": "Figures S22–S24 · expanded PTM sensitivity estimates",
-      "description": "24 post hoc selected features, primary references and eight sensitivity variants. 192 refits; all numerically adequate. Figure S22a shows the overview; Figures S23–S24 show variant-specific comparisons. Use matched subsets for stage and purity adjustment."
+      "title": "Figures S21–S23 · expanded PTM sensitivity estimates",
+      "description": "24 post hoc selected features, primary references and eight sensitivity variants. 192 refits; all numerically adequate. Figure S21a shows the overview; Figures S22–S23 show variant-specific comparisons. Use matched subsets for stage and purity adjustment."
     },
     "ptm/extended_sensitivity_predictive": {
       "title": "Expanded PTM sensitivity · predictive checks",
@@ -130,30 +129,39 @@
     }
   },
   "panel_mapping": {
-    "1a–c": "Cellular, RNA–protein and protein–PTM workflows (formerly S17a–c)",
+    "1a–c": "Cellular, RNA–protein and protein–PTM workflows",
     "3a–c": "Student-t intercept model: top signatures, cell-type means and TAM signatures",
-    "5d": "The 16 gene sets with the largest RNA or protein slope (formerly 5e)",
-    "6d": "All 14 conditional phospho candidates (formerly 6c)",
-    "6e": "Top 20 of 67 conditional glyco candidates (formerly 6d)",
-    "S11": "Random-gene control and TAM gene drivers",
-    "S16": "PTM interval coverage (formerly S18)",
-    "S17": "PTM bias (formerly S19)",
-    "S18": "PTM RMSE (formerly S20)",
-    "S19a": "SBC ranks (formerly S21a)",
-    "S19b": "Simulation completion (formerly S21b)",
-    "S20": "Ranked PTM candidates and candidate diagnostic coverage (formerly S14)",
-    "S22a": "PTM sensitivity overview",
-    "S22b": "Interval classifications",
-    "S23a–d": "Fixed plex, stage subset, stage adjustment and purity subset comparisons",
-    "S24a–d": "Purity adjustment, mutation adjustment, weight-loss and adenosquamous exclusions",
-    "S25a": "STAT3 site estimates (formerly S15a)",
-    "S25b": "ASAH1 glycoform estimates and identities (formerly S15b)",
-    "S26a–c": "STAT3 sensitivity, categorical contrasts and bootstrap benchmarks (formerly S16a–c)"
+    "5d": "The 16 gene sets with the largest RNA or protein slope",
+    "6d": "All 14 conditional phospho candidates",
+    "6e": "Top 20 of 67 conditional glyco candidates",
+    "S7": "Random-gene control and TAM gene drivers",
+    "S14": "PTM interval coverage",
+    "S15": "PTM bias",
+    "S16": "PTM RMSE",
+    "S17a": "SBC ranks",
+    "S17b": "Simulation completion",
+    "S18": "Ranked PTM candidates and candidate diagnostic coverage",
+    "S21a": "PTM sensitivity overview",
+    "S21b": "Interval classifications",
+    "S22a–d": "Fixed plex, stage subset, stage adjustment and purity subset comparisons",
+    "S23a–d": "Purity adjustment, mutation adjustment, weight-loss and adenosquamous exclusions",
+    "S24a": "STAT3 site estimates",
+    "S24b": "ASAH1 glycoform estimates and identities",
+    "S25a–c": "STAT3 sensitivity, categorical contrasts and bootstrap benchmarks",
+    "4a": "Three WHO BMI group contrasts",
+    "4b–d": "Obesity versus normal weight compared with continuous BMI estimates",
+    "S8": "Prior and profile sensitivity",
+    "S9": "Read-dependent scale and all-profile comparisons",
+    "S10": "WHO group model checks",
+    "S11": "RNA–protein eligibility, sign agreement and example scores",
+    "S12": "RNA–protein diagnostics and scoring",
+    "S13": "RNA–protein sensitivity",
+    "S19": "Screen-level sign uncertainty",
+    "S20": "Within-protein glycoform heterogeneity"
   },
   "notes": [
-    "Figure numbers follow the r10 figure set (Figures 1–7, S1–S26) and manuscript r15.",
+    "Figure numbers follow the r18 decks (Figures 1–7 and S1–S25).",
     "The frozen October source archive retains its historical figure filenames and source hashes. Current figure placement is defined here.",
-    "The two ASAH1 CSVs are separate archived sources; they are not included in the supplied figure ZIP.",
-    "Panel letters for Figure S20 are not assigned here; the candidate sensitivity coverage table supports its diagnostic panel."
+    "The two ASAH1 CSVs are separate archived sources; they are not included in the supplied figure ZIP."
   ]
 }

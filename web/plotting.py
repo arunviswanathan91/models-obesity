@@ -1,5 +1,5 @@
 import json
-# Heatmap renderer copied verbatim from the original BiB figure report.
+# Heatmap renderer adapted from the original figure report.
 # Browser adapter supplies the same columns; no replacement heatmap algorithm.
 import matplotlib
 matplotlib.use("Agg")
@@ -38,6 +38,17 @@ def text_width(strings, size, weight="normal"):
         artist.remove()
     return widest
 
+def add_heatmap_key(fig, ax, image, vmax):
+    bounds = ax.get_position()
+    width, height = fig.get_size_inches()
+    key_height = min(1.6, max(0.6, height - 0.15))
+    centre = min(height - key_height / 2, max(key_height / 2, (bounds.y0 + bounds.height / 2) * height))
+    key_ax = fig.add_axes([bounds.x1 + 0.2 / width, (centre - key_height / 2) / height,
+                           0.1 / width, key_height / height])
+    fig.colorbar(image, cax=key_ax, ticks=[-vmax, 0, vmax], format="%.3g")
+    key_ax.set_title("Effect", fontsize=8)
+
+
 def draw_heatmap(features, row_names, columns, palette, home, vmax, stem, section, title, value_col):
     subset = features[features["signature_label"].isin(row_names)]
     means = subset.pivot_table(index="signature_label", columns="celltype_label", values=value_col, aggfunc="first")
@@ -50,11 +61,12 @@ def draw_heatmap(features, row_names, columns, palette, home, vmax, stem, sectio
     bottom = text_width(columns, HM_TICK) * 0.71 + 0.5
     top = 0.42
     axes_w, axes_h = CELL_INCH * n_cols, CELL_INCH * n_rows
-    width, height = left + axes_w + 0.1, bottom + axes_h + top
+    width, height = left + axes_w + 1.05, bottom + axes_h + top
     fig = plt.figure(figsize=(max(width, 2.4), height))
     ax = fig.add_axes([left / max(width, 2.4), bottom / height, axes_w / max(width, 2.4), axes_h / height])
     sns.heatmap(means, cmap=DIVERGING, center=0, vmin=-vmax, vmax=vmax, ax=ax, cbar=False,
                 linewidths=0.1, linecolor="gray", square=False, mask=means.isna())
+    add_heatmap_key(fig, ax, ax.collections[0], vmax)
     ax.set_facecolor(EMPTY_CELL)
     ax.set_xticks(np.arange(n_cols) + 0.5)
     ax.set_xticklabels(columns, rotation=45, ha="right", rotation_mode="anchor", fontsize=HM_TICK)
@@ -206,8 +218,9 @@ def _manuscript_plot(df,req,kind):
         good=df.pivot(index='key',columns='variant',values='numerical_checks_pass').reindex(index=order,columns=variants)
         resolved=df.pivot(index='key',columns='variant',values='hdi_excludes_zero').reindex(index=order,columns=variants)
         vmax=float(np.nanmax(np.abs(matrix.to_numpy()))) or .01
-        f,ax=panel(4.9,.245*len(order),left=text_width(labels,9)+.2,bottom=1.55,top=.42,right=.15)
-        ax.imshow(matrix,aspect='auto',cmap=DIVERGING,vmin=-vmax,vmax=vmax)
+        f,ax=panel(4.9,.245*len(order),left=text_width(labels,9)+.2,bottom=1.55,top=.42,right=1.05)
+        image = ax.imshow(matrix,aspect='auto',cmap=DIVERGING,vmin=-vmax,vmax=vmax)
+        add_heatmap_key(f, ax, image, vmax)
         for i in range(len(order)):
             for j in range(len(variants)):
                 if pd.isna(matrix.iloc[i,j]):continue

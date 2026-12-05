@@ -4,7 +4,7 @@ Static results browser with on-demand Python figures. Serve this directory over 
 
 The app reads only the curated `atlas_web_datasets` and `atlas_web_rows` API tables. The client uses a publishable key, never a service-role key. Collections without publication approval are not returned by row-level security.
 
-The figure worker loads pinned Pyodide 314.0.7 and Seaborn 0.13.2. Python initializes only when Draw figure is selected. No fitting runs. `plotting.py` preserves the original study heatmap function and colour palette. SVG and PNG downloads are generated from the filtered aggregate rows. Tables also export CSV.
+The figure worker loads pinned Pyodide 314.0.7 and Seaborn 0.13.2. Python initializes only when Draw figure is selected. No fitting runs. `plotting.py` renders heatmaps with the study colour palette and an integrated colour key. SVG and PNG downloads are generated from the filtered aggregate rows. Tables also export CSV.
 
 ## Lab deployment
 
@@ -19,4 +19,4 @@ Filters keep distinct effect components, units and contrasts separate. Numerical
 
 ## Manuscript numbering
 
-Collection labels follow the r10 figure set and manuscript r15 (22 November 2026): Figures 1–7 and S1–S26. The updated labels are applied to Supabase with [align_manuscript_figure_numbers_r10.sql](../database/align_manuscript_figure_numbers_r10.sql). See [the figure map](../docs/manuscript_figure_map.md) and [machine-readable references](manuscript-figures.json). Data retain the frozen October release identity and original source hashes. Catalogue labels are read from Supabase on page load, so this metadata update becomes visible after reloading the Atlas without changing the deployed renderer.
+Collection labels follow the r18 figure decks: Figures 1–7 and S1–S25. The updated labels are applied to Supabase with [align_manuscript_figure_numbers_r18.sql](../database/align_manuscript_figure_numbers_r18.sql). See [the figure map](../docs/manuscript_figure_map.md) and [machine-readable references](manuscript-figures.json). Data retain the frozen October release identity and original source hashes. Catalogue labels are read from Supabase on page load, so this metadata update becomes visible after reloading the Atlas without changing the deployed renderer.
